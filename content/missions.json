@@ -1,0 +1,1193 @@
+{
+ "python": [
+  {
+   "id": "python.ch1.m1",
+   "language": "python",
+   "order": 1,
+   "title": "Réacteur instable",
+   "story": "Le réacteur de la station Nexus-7 envoie un niveau d'énergie entre 0 et 100. Le tableau de bord est en panne : écris la fonction qui annonce l'état du réacteur.",
+   "instructions": "Le programme lit un entier. Complète etat_reacteur pour qu'elle RENVOIE (return) le texte :\n- \"CRITIQUE\" si n < 20\n- \"STABLE\" si 20 <= n < 80\n- \"OPTIMAL\" si n >= 80\nLe programme affiche ensuite le résultat.",
+   "objectives": [
+    "Compléter la fonction etat_reacteur(n)",
+    "Renvoyer CRITIQUE sous 20, STABLE de 20 à 79, OPTIMAL à partir de 80"
+   ],
+   "concepts": [
+    "variables",
+    "conditions if/elif/else",
+    "fonctions",
+    "return"
+   ],
+   "starter": {
+    "filename": "main.py",
+    "code": "# Le réacteur envoie son niveau d'énergie (un entier).\nniveau = int(input())\n\n\ndef etat_reacteur(n):\n    # TODO : renvoie \"CRITIQUE\", \"STABLE\" ou \"OPTIMAL\"\n    pass\n\n\nprint(etat_reacteur(niveau))\n"
+   },
+   "tests": [
+    {
+     "kind": "stdio",
+     "id": "bas",
+     "description": "Niveau 5 : CRITIQUE",
+     "stdin": "5\n",
+     "expected_stdout": "CRITIQUE\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "moyen",
+     "description": "Niveau 50 : STABLE",
+     "stdin": "50\n",
+     "expected_stdout": "STABLE\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "haut",
+     "description": "Niveau 95 : OPTIMAL",
+     "stdin": "95\n",
+     "expected_stdout": "OPTIMAL\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "seuil-20",
+     "description": "Seuil exact 20",
+     "stdin": "20\n",
+     "expected_stdout": "STABLE\n",
+     "hidden": true
+    },
+    {
+     "kind": "stdio",
+     "id": "seuil-80",
+     "description": "Seuil exact 80",
+     "stdin": "80\n",
+     "expected_stdout": "OPTIMAL\n",
+     "hidden": true
+    }
+   ],
+   "hints": [
+    {
+     "level": 1,
+     "text": "Une fonction renvoie une valeur avec le mot-clé return. Ici, pass ne renvoie rien (None)."
+    },
+    {
+     "level": 2,
+     "text": "Teste les cas dans l'ordre : d'abord n < 20, puis n < 80 avec elif, et else pour le reste."
+    },
+    {
+     "level": 3,
+     "text": "Structure : if n < 20: return \"CRITIQUE\" / elif n < 80: return ... / else: return ..."
+    }
+   ],
+   "solution": {
+    "code": "niveau = int(input())\n\n\ndef etat_reacteur(n):\n    if n < 20:\n        return \"CRITIQUE\"\n    elif n < 80:\n        return \"STABLE\"\n    else:\n        return \"OPTIMAL\"\n\n\nprint(etat_reacteur(niveau))\n",
+    "explanation": "Les conditions sont évaluées de haut en bas : dès qu'une est vraie, son bloc s'exécute et les suivantes sont ignorées. Grâce à cet ordre, elif n < 80 n'a pas besoin de vérifier n >= 20. Attention aux seuils : 20 doit donner STABLE et 80 OPTIMAL."
+   },
+   "reward": {
+    "xp": 50
+   }
+  },
+  {
+   "id": "python.ch1.m2",
+   "language": "python",
+   "order": 2,
+   "title": "Calibrage des capteurs",
+   "story": "Deux capteurs de la station Nexus-7 envoient chacun une mesure d'énergie. Le poste de contrôle a besoin du total et de la moyenne pour calibrer le réacteur.",
+   "instructions": "Le programme reçoit deux entiers, un par ligne. Complète le code pour afficher EXACTEMENT deux lignes :\n- \"SOMME x\" où x est la somme des deux mesures\n- \"MOYENNE y\" où y est leur moyenne (une division par 2 en Python donne un nombre à virgule)\nUtilise une f-string pour insérer les valeurs dans le texte.",
+   "objectives": [
+    "Lire deux entiers, un par ligne",
+    "Afficher la somme puis la moyenne des deux mesures"
+   ],
+   "concepts": [
+    "lire plusieurs entrees (input)",
+    "convertir avec int()",
+    "operations arithmetiques",
+    "f-string"
+   ],
+   "starter": {
+    "filename": "main.py",
+    "code": "# Deux capteurs, une mesure chacun (un entier par ligne).\na = int(input())\nb = int(input())\n\n# TODO : affiche \"SOMME x\" puis \"MOYENNE y\"\n"
+   },
+   "tests": [
+    {
+     "kind": "stdio",
+     "id": "pair",
+     "description": "10 et 20 : somme 30, moyenne 15.0",
+     "stdin": "10\n20\n",
+     "expected_stdout": "SOMME 30\nMOYENNE 15.0\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "demi",
+     "description": "7 et 8 : moyenne 7.5",
+     "stdin": "7\n8\n",
+     "expected_stdout": "SOMME 15\nMOYENNE 7.5\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "zeros",
+     "description": "0 et 0 : tout à zéro",
+     "stdin": "0\n0\n",
+     "expected_stdout": "SOMME 0\nMOYENNE 0.0\n",
+     "hidden": true
+    },
+    {
+     "kind": "stdio",
+     "id": "grands",
+     "description": "Deux grandes mesures",
+     "stdin": "100\n50\n",
+     "expected_stdout": "SOMME 150\nMOYENNE 75.0\n",
+     "hidden": true
+    }
+   ],
+   "hints": [
+    {
+     "level": 1,
+     "text": "input() lit une ligne de texte. int(input()) la transforme en entier : c'est déjà fait pour a et b."
+    },
+    {
+     "level": 2,
+     "text": "Une f-string commence par f avant les guillemets ; ce qui est entre accolades est remplacé par sa valeur : print(f\"SOMME {a + b}\")."
+    },
+    {
+     "level": 3,
+     "text": "La moyenne est (a + b) / 2. En Python, / donne toujours un nombre à virgule : (10 + 20) / 2 vaut 15.0, pas 15."
+    }
+   ],
+   "solution": {
+    "code": "a = int(input())\nb = int(input())\n\nprint(f\"SOMME {a + b}\")\nprint(f\"MOYENNE {(a + b) / 2}\")\n",
+    "explanation": "int(input()) lit une ligne et la convertit en entier. L'opérateur + additionne, / divise. Contrairement à certains langages, / en Python renvoie toujours un flottant : (7 + 8) / 2 vaut 7.5 et (10 + 20) / 2 vaut 15.0. La f-string f\"...{expression}...\" évalue ce qui est entre accolades et l'insère dans le texte."
+   },
+   "reward": {
+    "xp": 50
+   }
+  },
+  {
+   "id": "python.ch1.m3",
+   "language": "python",
+   "order": 3,
+   "title": "Protocole de sécurité",
+   "story": "Le sas de la station ne doit s'ouvrir que pour un badge de niveau suffisant, et jamais pendant un confinement. À toi d'écrire la logique de la porte.",
+   "instructions": "Le programme lit deux entiers, un par ligne :\n- niveau : le niveau du badge\n- confinement : 1 si la station est confinée, 0 sinon\nAffiche \"AUTORISE\" si le niveau est supérieur ou égal à 3 ET qu'il n'y a pas de confinement (confinement vaut 0). Sinon affiche \"REFUSE\".",
+   "objectives": [
+    "Lire un niveau de badge et un indicateur de confinement",
+    "N'autoriser l'accès que si le niveau est suffisant ET sans confinement"
+   ],
+   "concepts": [
+    "operateurs booleens (and / or / not)",
+    "comparaisons",
+    "conditions"
+   ],
+   "starter": {
+    "filename": "main.py",
+    "code": "niveau = int(input())\nconfinement = int(input())\n\n# TODO : affiche \"AUTORISE\" ou \"REFUSE\"\n"
+   },
+   "tests": [
+    {
+     "kind": "stdio",
+     "id": "ok",
+     "description": "Niveau 3, pas de confinement : AUTORISE",
+     "stdin": "3\n0\n",
+     "expected_stdout": "AUTORISE\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "niveau-bas",
+     "description": "Niveau 2 : REFUSE",
+     "stdin": "2\n0\n",
+     "expected_stdout": "REFUSE\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "confine",
+     "description": "Niveau élevé mais confinement : REFUSE",
+     "stdin": "5\n1\n",
+     "expected_stdout": "REFUSE\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "seuil",
+     "description": "Seuil exact 3 sans confinement",
+     "stdin": "3\n0\n",
+     "expected_stdout": "AUTORISE\n",
+     "hidden": true
+    },
+    {
+     "kind": "stdio",
+     "id": "haut-confine",
+     "description": "Niveau 10 mais confinement actif",
+     "stdin": "10\n1\n",
+     "expected_stdout": "REFUSE\n",
+     "hidden": true
+    }
+   ],
+   "hints": [
+    {
+     "level": 1,
+     "text": "Deux conditions doivent être vraies en même temps : utilise le mot-clé and pour les relier."
+    },
+    {
+     "level": 2,
+     "text": "« Pas de confinement » s'écrit confinement == 0. Attention : == compare, un seul = affecte une valeur."
+    },
+    {
+     "level": 3,
+     "text": "Structure : if niveau >= 3 and confinement == 0: print(\"AUTORISE\") / else: print(\"REFUSE\")."
+    }
+   ],
+   "solution": {
+    "code": "niveau = int(input())\nconfinement = int(input())\n\nif niveau >= 3 and confinement == 0:\n    print(\"AUTORISE\")\nelse:\n    print(\"REFUSE\")\n",
+    "explanation": "and n'est vrai que si ses deux côtés sont vrais : il faut à la fois un niveau suffisant (niveau >= 3) et l'absence de confinement (confinement == 0). Si l'une des deux conditions est fausse, l'ensemble est faux et le else s'applique. On compare avec == (deux signes égal) ; un seul = servirait à affecter une valeur, ce qui provoquerait une erreur ici."
+   },
+   "reward": {
+    "xp": 60
+   }
+  },
+  {
+   "id": "python.ch1.m4",
+   "language": "python",
+   "order": 4,
+   "title": "Balayage du secteur",
+   "story": "Le radar de Nexus-7 doit balayer les secteurs 1 à N et additionner l'énergie détectée dans chacun (le secteur k renvoie exactement k unités). Automatise ce calcul.",
+   "instructions": "Le programme lit un entier N (le nombre de secteurs). Calcule la somme des entiers de 1 à N inclus avec une boucle, puis affiche \"TOTAL x\".\nExemple : pour N = 5, on additionne 1 + 2 + 3 + 4 + 5 = 15, donc le programme affiche \"TOTAL 15\".",
+   "objectives": [
+    "Parcourir les secteurs de 1 à N avec une boucle for",
+    "Accumuler le total et l'afficher"
+   ],
+   "concepts": [
+    "boucle for",
+    "range",
+    "accumulation dans une variable"
+   ],
+   "starter": {
+    "filename": "main.py",
+    "code": "n = int(input())\n\ntotal = 0\n# TODO : additionne les secteurs 1 à n avec une boucle for\n\nprint(f\"TOTAL {total}\")\n"
+   },
+   "tests": [
+    {
+     "kind": "stdio",
+     "id": "cinq",
+     "description": "N = 5 : 1+2+3+4+5 = 15",
+     "stdin": "5\n",
+     "expected_stdout": "TOTAL 15\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "un",
+     "description": "N = 1 : un seul secteur",
+     "stdin": "1\n",
+     "expected_stdout": "TOTAL 1\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "dix",
+     "description": "N = 10 : 55",
+     "stdin": "10\n",
+     "expected_stdout": "TOTAL 55\n",
+     "hidden": true
+    },
+    {
+     "kind": "stdio",
+     "id": "cent",
+     "description": "N = 100 : 5050",
+     "stdin": "100\n",
+     "expected_stdout": "TOTAL 5050\n",
+     "hidden": true
+    }
+   ],
+   "hints": [
+    {
+     "level": 1,
+     "text": "range(1, n + 1) produit les entiers de 1 à n inclus. Le + 1 est nécessaire car la borne de fin de range est exclue."
+    },
+    {
+     "level": 2,
+     "text": "À chaque tour de boucle, ajoute la valeur courante au total : total = total + i (ou plus court, total += i)."
+    },
+    {
+     "level": 3,
+     "text": "for i in range(1, n + 1):\n    total += i\nAffiche total après la boucle, pas à l'intérieur."
+    }
+   ],
+   "solution": {
+    "code": "n = int(input())\n\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\n\nprint(f\"TOTAL {total}\")\n",
+    "explanation": "range(1, n + 1) énumère 1, 2, …, n : la borne de fin est exclue, d'où le + 1. À chaque passage, total += i ajoute le secteur courant au cumul. L'affichage a lieu APRÈS la boucle (indentation revenue à gauche), sinon on afficherait un résultat partiel à chaque tour."
+   },
+   "reward": {
+    "xp": 70
+   }
+  },
+  {
+   "id": "python.ch1.m5",
+   "language": "python",
+   "order": 5,
+   "title": "Compte à rebours",
+   "story": "Avant le lancement de la navette, le réacteur égrène un compte à rebours. Programme-le : il doit annoncer chaque seconde restante, puis déclencher le départ.",
+   "instructions": "Le programme lit un entier N. Avec une boucle while, affiche chaque nombre de N jusqu'à 1 (inclus), un par ligne, du plus grand au plus petit. Puis, sur la dernière ligne, affiche \"LANCEMENT\".\nSi N vaut 0, il n'y a aucun nombre à afficher : seul \"LANCEMENT\" apparaît.",
+   "objectives": [
+    "Afficher les nombres de N à 1, un par ligne, avec une boucle while",
+    "Afficher LANCEMENT à la fin"
+   ],
+   "concepts": [
+    "boucle while",
+    "condition d'arret",
+    "decrement"
+   ],
+   "starter": {
+    "filename": "main.py",
+    "code": "n = int(input())\n\n# TODO : avec une boucle while, affiche n, n-1, ..., 1 (un par ligne)\n\nprint(\"LANCEMENT\")\n"
+   },
+   "tests": [
+    {
+     "kind": "stdio",
+     "id": "trois",
+     "description": "N = 3 : 3, 2, 1 puis LANCEMENT",
+     "stdin": "3\n",
+     "expected_stdout": "3\n2\n1\nLANCEMENT\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "un",
+     "description": "N = 1 : 1 puis LANCEMENT",
+     "stdin": "1\n",
+     "expected_stdout": "1\nLANCEMENT\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "zero",
+     "description": "N = 0 : seulement LANCEMENT",
+     "stdin": "0\n",
+     "expected_stdout": "LANCEMENT\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "cinq",
+     "description": "N = 5 : compte complet",
+     "stdin": "5\n",
+     "expected_stdout": "5\n4\n3\n2\n1\nLANCEMENT\n",
+     "hidden": true
+    }
+   ],
+   "hints": [
+    {
+     "level": 1,
+     "text": "Une boucle while répète son bloc tant que sa condition est vraie. Ici, continue tant que n > 0."
+    },
+    {
+     "level": 2,
+     "text": "Dans la boucle, affiche n puis diminue-le d'un : n -= 1. Sans ce décrément, la condition reste vraie pour toujours (boucle infinie)."
+    },
+    {
+     "level": 3,
+     "text": "while n > 0:\n    print(n)\n    n -= 1\nLe print(\"LANCEMENT\") vient après, aligné à gauche."
+    }
+   ],
+   "solution": {
+    "code": "n = int(input())\n\nwhile n > 0:\n    print(n)\n    n -= 1\n\nprint(\"LANCEMENT\")\n",
+    "explanation": "La boucle while répète tant que n > 0. À chaque tour on affiche n, puis n -= 1 le rapproche de la condition d'arrêt : c'est ce décrément qui évite la boucle infinie. Quand n atteint 0, la condition devient fausse et on sort pour afficher LANCEMENT. Si N vaut 0 au départ, la boucle ne s'exécute pas du tout et seul LANCEMENT s'affiche."
+   },
+   "reward": {
+    "xp": 70
+   }
+  }
+ ],
+ "javascript": [
+  {
+   "id": "javascript.ch1.m1",
+   "language": "javascript",
+   "order": 1,
+   "title": "Filtrage de paquets",
+   "story": "Le pare-feu reçoit une liste de tailles de paquets. Seuls les paquets de 30 octets ou plus sont suspects. Calcule combien il y en a et leur taille totale.",
+   "instructions": "Le programme lit une ligne de nombres séparés par des virgules. Complète analyser pour qu'elle renvoie un objet { nombre, total } concernant les paquets de taille >= 30. L'affichage « nombre total » est déjà écrit.",
+   "objectives": [
+    "Écrire analyser(paquets)",
+    "Renvoyer le nombre de paquets >= 30 et la somme de leurs tailles"
+   ],
+   "concepts": [
+    "tableaux",
+    "fonctions fléchées",
+    "filter",
+    "reduce"
+   ],
+   "starter": {
+    "filename": "main.js",
+    "code": "const entree = require('fs').readFileSync(0, 'utf8').trim();\nconst paquets = entree.split(',').map(Number);\n\nfunction analyser(paquets) {\n  // TODO : garde les paquets >= 30, puis compte-les et additionne-les\n  return { nombre: 0, total: 0 };\n}\n\nconst r = analyser(paquets);\nconsole.log(`${r.nombre} ${r.total}`);\n"
+   },
+   "tests": [
+    {
+     "kind": "stdio",
+     "id": "exemple",
+     "description": "12,45,7,90,33",
+     "stdin": "12,45,7,90,33\n",
+     "expected_stdout": "3 168\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "aucun",
+     "description": "Aucun suspect",
+     "stdin": "1,2,3\n",
+     "expected_stdout": "0 0\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "seuil",
+     "description": "Seuil 30 inclus",
+     "stdin": "30,29,31\n",
+     "expected_stdout": "2 61\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "seul",
+     "description": "Un seul paquet",
+     "stdin": "500\n",
+     "expected_stdout": "1 500\n",
+     "hidden": true
+    }
+   ],
+   "hints": [
+    {
+     "level": 1,
+     "text": "filter crée un nouveau tableau avec les éléments qui passent un test : t.filter(x => x >= 30)."
+    },
+    {
+     "level": 2,
+     "text": "La longueur d'un tableau est .length. reduce permet d'additionner : (acc, x) => acc + x."
+    },
+    {
+     "level": 3,
+     "text": "const suspects = paquets.filter(p => p >= 30); return { nombre: suspects.length, total: suspects.reduce((a, b) => a + b, 0) };"
+    }
+   ],
+   "solution": {
+    "code": "const entree = require('fs').readFileSync(0, 'utf8').trim();\nconst paquets = entree.split(',').map(Number);\n\nfunction analyser(paquets) {\n  const suspects = paquets.filter((p) => p >= 30);\n  return {\n    nombre: suspects.length,\n    total: suspects.reduce((acc, p) => acc + p, 0),\n  };\n}\n\nconst r = analyser(paquets);\nconsole.log(`${r.nombre} ${r.total}`);\n",
+    "explanation": "filter sélectionne, reduce agrège. La valeur initiale 0 de reduce est importante : sans elle, reduce sur un tableau vide provoque une erreur. Une boucle for classique est aussi une solution valide."
+   },
+   "reward": {
+    "xp": 50
+   }
+  },
+  {
+   "id": "javascript.ch1.m2",
+   "language": "javascript",
+   "order": 2,
+   "title": "Journal de bord",
+   "story": "Le journal de bord de la station enregistre deux relevés de capteurs. L'ordinateur doit afficher leur somme et leur produit pour le rapport de quart.",
+   "instructions": "Le programme reçoit deux nombres, un par ligne. Complète le code pour afficher EXACTEMENT deux lignes :\n- \"SOMME x\" où x est la somme\n- \"PRODUIT y\" où y est le produit\nUtilise un gabarit de chaîne (les accents graves `...`) pour insérer les valeurs.",
+   "objectives": [
+    "Lire deux nombres, un par ligne",
+    "Afficher leur somme puis leur produit"
+   ],
+   "concepts": [
+    "variables (const / let)",
+    "conversion Number()",
+    "operations arithmetiques",
+    "gabarits de chaine (template literals)"
+   ],
+   "starter": {
+    "filename": "main.js",
+    "code": "const lignes = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst a = Number(lignes[0]);\nconst b = Number(lignes[1]);\n\n// TODO : affiche \"SOMME x\" puis \"PRODUIT y\"\n"
+   },
+   "tests": [
+    {
+     "kind": "stdio",
+     "id": "exemple",
+     "description": "6 et 7 : somme 13, produit 42",
+     "stdin": "6\n7\n",
+     "expected_stdout": "SOMME 13\nPRODUIT 42\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "avec-zero",
+     "description": "Un produit nul",
+     "stdin": "9\n0\n",
+     "expected_stdout": "SOMME 9\nPRODUIT 0\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "negatif",
+     "description": "Un nombre négatif",
+     "stdin": "10\n-4\n",
+     "expected_stdout": "SOMME 6\nPRODUIT -40\n",
+     "hidden": true
+    }
+   ],
+   "hints": [
+    {
+     "level": 1,
+     "text": "Les deux valeurs sont déjà lues dans a et b. Il reste à les afficher avec console.log."
+    },
+    {
+     "level": 2,
+     "text": "Un gabarit de chaîne utilise les accents graves et ${...} : console.log(`SOMME ${a + b}`);"
+    },
+    {
+     "level": 3,
+     "text": "console.log(`SOMME ${a + b}`); puis console.log(`PRODUIT ${a * b}`);"
+    }
+   ],
+   "solution": {
+    "code": "const lignes = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst a = Number(lignes[0]);\nconst b = Number(lignes[1]);\n\nconsole.log(`SOMME ${a + b}`);\nconsole.log(`PRODUIT ${a * b}`);\n",
+    "explanation": "Number() convertit le texte lu en nombre. Les opérateurs + et * calculent la somme et le produit. Le gabarit de chaîne `SOMME ${a + b}` évalue l'expression entre ${ } et l'insère dans le texte — plus lisible qu'une concaténation avec +."
+   },
+   "reward": {
+    "xp": 50
+   }
+  },
+  {
+   "id": "javascript.ch1.m3",
+   "language": "javascript",
+   "order": 3,
+   "title": "Aiguillage réseau",
+   "story": "Le routeur de la station mesure la latence d'un lien en millisecondes et doit la classer pour l'affichage : lien rapide, normal ou lent.",
+   "instructions": "Le programme lit un nombre (la latence en ms). Affiche :\n- \"RAPIDE\" si la latence est strictement inférieure à 50\n- \"NORMAL\" si elle est entre 50 (inclus) et 200 (exclu)\n- \"LENT\" si elle est supérieure ou égale à 200",
+   "objectives": [
+    "Lire une latence en millisecondes",
+    "Afficher RAPIDE, NORMAL ou LENT selon les seuils"
+   ],
+   "concepts": [
+    "conditions if / else if / else",
+    "comparaisons",
+    "conversion Number()"
+   ],
+   "starter": {
+    "filename": "main.js",
+    "code": "const ms = Number(require('fs').readFileSync(0, 'utf8').trim());\n\n// TODO : affiche \"RAPIDE\", \"NORMAL\" ou \"LENT\"\n"
+   },
+   "tests": [
+    {
+     "kind": "stdio",
+     "id": "rapide",
+     "description": "30 ms : RAPIDE",
+     "stdin": "30\n",
+     "expected_stdout": "RAPIDE\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "normal",
+     "description": "100 ms : NORMAL",
+     "stdin": "100\n",
+     "expected_stdout": "NORMAL\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "lent",
+     "description": "200 ms : LENT",
+     "stdin": "200\n",
+     "expected_stdout": "LENT\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "seuil-50",
+     "description": "Seuil exact 50 : NORMAL",
+     "stdin": "50\n",
+     "expected_stdout": "NORMAL\n",
+     "hidden": true
+    },
+    {
+     "kind": "stdio",
+     "id": "limite-199",
+     "description": "199 ms : encore NORMAL",
+     "stdin": "199\n",
+     "expected_stdout": "NORMAL\n",
+     "hidden": true
+    }
+   ],
+   "hints": [
+    {
+     "level": 1,
+     "text": "Teste les cas dans l'ordre croissant avec if / else if / else."
+    },
+    {
+     "level": 2,
+     "text": "Commence par le plus petit : if (ms < 50) ... puis else if (ms < 200) ... et enfin else ..."
+    },
+    {
+     "level": 3,
+     "text": "if (ms < 50) console.log(\"RAPIDE\"); else if (ms < 200) console.log(\"NORMAL\"); else console.log(\"LENT\");"
+    }
+   ],
+   "solution": {
+    "code": "const ms = Number(require('fs').readFileSync(0, 'utf8').trim());\n\nif (ms < 50) {\n  console.log(\"RAPIDE\");\n} else if (ms < 200) {\n  console.log(\"NORMAL\");\n} else {\n  console.log(\"LENT\");\n}\n",
+    "explanation": "Les conditions sont évaluées de haut en bas. En les ordonnant du plus petit seuil au plus grand, le else if (ms < 200) n'a pas besoin de revérifier ms >= 50 : si on y arrive, c'est que ms < 50 était faux. Les seuils comptent : 50 donne NORMAL (car 50 < 50 est faux) et 200 donne LENT (car 200 < 200 est faux)."
+   },
+   "reward": {
+    "xp": 60
+   }
+  },
+  {
+   "id": "javascript.ch1.m4",
+   "language": "javascript",
+   "order": 4,
+   "title": "Accumulateur d'énergie",
+   "story": "Les N cellules du réacteur se chargent en cascade : la cellule k fournit exactement k unités d'énergie. Calcule l'énergie totale accumulée avec une boucle.",
+   "instructions": "Le programme lit un entier N. Calcule avec une boucle for la somme des entiers de 1 à N inclus, puis affiche \"TOTAL x\".\nExemple : pour N = 5, on additionne 1 + 2 + 3 + 4 + 5 = 15, donc \"TOTAL 15\".",
+   "objectives": [
+    "Parcourir les cellules 1 à N avec une boucle for",
+    "Afficher l'énergie totale"
+   ],
+   "concepts": [
+    "boucle for",
+    "accumulation dans une variable (let)"
+   ],
+   "starter": {
+    "filename": "main.js",
+    "code": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\n\nlet total = 0;\n// TODO : additionne les cellules 1 à n avec une boucle for\n\nconsole.log(`TOTAL ${total}`);\n"
+   },
+   "tests": [
+    {
+     "kind": "stdio",
+     "id": "cinq",
+     "description": "N = 5 : 15",
+     "stdin": "5\n",
+     "expected_stdout": "TOTAL 15\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "un",
+     "description": "N = 1 : 1",
+     "stdin": "1\n",
+     "expected_stdout": "TOTAL 1\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "dix",
+     "description": "N = 10 : 55",
+     "stdin": "10\n",
+     "expected_stdout": "TOTAL 55\n",
+     "hidden": true
+    },
+    {
+     "kind": "stdio",
+     "id": "cent",
+     "description": "N = 100 : 5050",
+     "stdin": "100\n",
+     "expected_stdout": "TOTAL 5050\n",
+     "hidden": true
+    }
+   ],
+   "hints": [
+    {
+     "level": 1,
+     "text": "Une boucle for compte avec un indice : for (let i = 1; i <= n; i++) { ... }."
+    },
+    {
+     "level": 2,
+     "text": "À chaque tour, ajoute i au total : total += i."
+    },
+    {
+     "level": 3,
+     "text": "for (let i = 1; i <= n; i++) { total += i; } — puis affiche total APRÈS la boucle."
+    }
+   ],
+   "solution": {
+    "code": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\n\nlet total = 0;\nfor (let i = 1; i <= n; i++) {\n  total += i;\n}\n\nconsole.log(`TOTAL ${total}`);\n",
+    "explanation": "La boucle for (let i = 1; i <= n; i++) parcourt 1, 2, …, n : la condition i <= n inclut n. À chaque tour, total += i cumule l'énergie. L'affichage a lieu après la boucle, sinon on afficherait un résultat partiel à chaque itération. total est déclaré avec let car sa valeur change."
+   },
+   "reward": {
+    "xp": 70
+   }
+  },
+  {
+   "id": "javascript.ch1.m5",
+   "language": "javascript",
+   "order": 5,
+   "title": "Décompte avant saut",
+   "story": "Avant un saut hyperspatial, l'ordinateur de bord récite le décompte, puis annonce le saut. Programme cette séquence avec une boucle while.",
+   "instructions": "Le programme lit un entier N. Avec une boucle while, affiche chaque nombre de N jusqu'à 1 (inclus), un par ligne, du plus grand au plus petit. Puis affiche \"SAUT\".\nSi N vaut 0, aucun nombre n'est affiché : seul \"SAUT\" apparaît.",
+   "objectives": [
+    "Afficher les nombres de N à 1 avec une boucle while",
+    "Afficher SAUT à la fin"
+   ],
+   "concepts": [
+    "boucle while",
+    "condition d'arret",
+    "decrement"
+   ],
+   "starter": {
+    "filename": "main.js",
+    "code": "let n = Number(require('fs').readFileSync(0, 'utf8').trim());\n\n// TODO : avec une boucle while, affiche n, n-1, ..., 1 (un par ligne)\n\nconsole.log(\"SAUT\");\n"
+   },
+   "tests": [
+    {
+     "kind": "stdio",
+     "id": "trois",
+     "description": "N = 3 : 3, 2, 1 puis SAUT",
+     "stdin": "3\n",
+     "expected_stdout": "3\n2\n1\nSAUT\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "un",
+     "description": "N = 1 : 1 puis SAUT",
+     "stdin": "1\n",
+     "expected_stdout": "1\nSAUT\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "zero",
+     "description": "N = 0 : seulement SAUT",
+     "stdin": "0\n",
+     "expected_stdout": "SAUT\n"
+    },
+    {
+     "kind": "stdio",
+     "id": "cinq",
+     "description": "N = 5 : décompte complet",
+     "stdin": "5\n",
+     "expected_stdout": "5\n4\n3\n2\n1\nSAUT\n",
+     "hidden": true
+    }
+   ],
+   "hints": [
+    {
+     "level": 1,
+     "text": "Une boucle while répète tant que sa condition est vraie. Ici : while (n > 0) { ... }."
+    },
+    {
+     "level": 2,
+     "text": "Dans la boucle, affiche n puis diminue-le : n--. Sans ce décrément, la condition reste vraie pour toujours (boucle infinie)."
+    },
+    {
+     "level": 3,
+     "text": "while (n > 0) { console.log(n); n--; } — le console.log(\"SAUT\") vient après la boucle."
+    }
+   ],
+   "solution": {
+    "code": "let n = Number(require('fs').readFileSync(0, 'utf8').trim());\n\nwhile (n > 0) {\n  console.log(n);\n  n--;\n}\n\nconsole.log(\"SAUT\");\n",
+    "explanation": "La boucle while répète tant que n > 0. À chaque tour on affiche n, puis n-- le rapproche de la condition d'arrêt : c'est ce décrément qui évite la boucle infinie. Quand n atteint 0, la condition devient fausse et on sort pour afficher SAUT. Si N vaut 0 au départ, la boucle ne s'exécute pas et seul SAUT s'affiche. n est déclaré avec let car il est modifié."
+   },
+   "reward": {
+    "xp": 70
+   }
+  }
+ ],
+ "sql": [
+  {
+   "id": "sql.ch1.m1",
+   "language": "sql",
+   "order": 1,
+   "title": "Registre des agents",
+   "story": "La base du Nexus contient la liste des agents. Le commandement veut la liste des agents de niveau 3 ou plus, par ordre alphabétique.",
+   "instructions": "La table agents(id, nom, niveau, secteur) existe. Écris UNE requête qui renvoie uniquement la colonne nom des agents dont le niveau est supérieur ou égal à 3, triés par nom croissant.",
+   "objectives": [
+    "Sélectionner la colonne nom",
+    "Garder les agents de niveau >= 3",
+    "Trier par nom"
+   ],
+   "concepts": [
+    "SELECT",
+    "WHERE",
+    "ORDER BY"
+   ],
+   "starter": {
+    "filename": "query.sql",
+    "code": "-- Table : agents(id, nom, niveau, secteur)\nSELECT *\nFROM agents;\n"
+   },
+   "tests": [
+    {
+     "kind": "sql_rows",
+     "id": "principal",
+     "description": "Agents de niveau >= 3, triés",
+     "setup": "CREATE TABLE agents (id INTEGER PRIMARY KEY, nom TEXT NOT NULL, niveau INTEGER NOT NULL, secteur TEXT NOT NULL);\nINSERT INTO agents (nom, niveau, secteur) VALUES ('Zéro', 5, 'Réseau'), ('Ada', 3, 'Crypto'), ('Bit', 1, 'Support'), ('Cypher', 4, 'Réseau'), ('Echo', 2, 'Crypto');",
+     "expected_columns": [
+      "nom"
+     ],
+     "expected_rows": [
+      [
+       "Ada"
+      ],
+      [
+       "Cypher"
+      ],
+      [
+       "Zéro"
+      ]
+     ],
+     "ordered": true
+    },
+    {
+     "kind": "sql_rows",
+     "id": "autre-jeu",
+     "description": "Autre jeu de données (caché)",
+     "hidden": true,
+     "setup": "CREATE TABLE agents (id INTEGER PRIMARY KEY, nom TEXT NOT NULL, niveau INTEGER NOT NULL, secteur TEXT NOT NULL);\nINSERT INTO agents (nom, niveau, secteur) VALUES ('Nova', 3, 'Crypto'), ('Lux', 9, 'Réseau'), ('Kilo', 2, 'Support');",
+     "expected_columns": [
+      "nom"
+     ],
+     "expected_rows": [
+      [
+       "Lux"
+      ],
+      [
+       "Nova"
+      ]
+     ],
+     "ordered": true
+    }
+   ],
+   "hints": [
+    {
+     "level": 1,
+     "text": "Remplace * par le nom de la seule colonne voulue."
+    },
+    {
+     "level": 2,
+     "text": "Filtre les lignes avec WHERE niveau >= 3."
+    },
+    {
+     "level": 3,
+     "text": "La clause ORDER BY nom se place après WHERE."
+    }
+   ],
+   "solution": {
+    "code": "SELECT nom\nFROM agents\nWHERE niveau >= 3\nORDER BY nom;\n",
+    "explanation": "SELECT choisit les colonnes, WHERE filtre les lignes, ORDER BY trie le résultat (croissant par défaut). L'ordre des clauses est fixe : SELECT, FROM, WHERE, ORDER BY."
+   },
+   "reward": {
+    "xp": 50
+   }
+  },
+  {
+   "id": "sql.ch1.m2",
+   "language": "sql",
+   "order": 2,
+   "title": "Affectation réseau",
+   "story": "Le commandement veut la liste des agents confirmés (niveau 3 ou plus) affectés au secteur Réseau, avec leur secteur, classés par nom.",
+   "instructions": "La table agents(id, nom, niveau, secteur) existe. Écris UNE requête qui renvoie les colonnes nom et secteur (dans cet ordre) des agents dont le secteur est 'Réseau' ET le niveau est supérieur ou égal à 3, triés par nom croissant.",
+   "objectives": [
+    "Sélectionner nom et secteur",
+    "Garder le secteur Réseau ET le niveau >= 3",
+    "Trier par nom"
+   ],
+   "concepts": [
+    "WHERE avec AND",
+    "plusieurs colonnes",
+    "ORDER BY"
+   ],
+   "starter": {
+    "filename": "query.sql",
+    "code": "-- Table : agents(id, nom, niveau, secteur)\nSELECT *\nFROM agents;\n"
+   },
+   "tests": [
+    {
+     "kind": "sql_rows",
+     "id": "principal",
+     "description": "Réseau et niveau >= 3, triés par nom",
+     "setup": "CREATE TABLE agents (id INTEGER PRIMARY KEY, nom TEXT NOT NULL, niveau INTEGER NOT NULL, secteur TEXT NOT NULL);\nINSERT INTO agents (nom, niveau, secteur) VALUES ('Zero', 5, 'Reseau'), ('Ada', 3, 'Crypto'), ('Bit', 1, 'Reseau'), ('Cypher', 4, 'Reseau'), ('Echo', 2, 'Reseau');",
+     "expected_columns": [
+      "nom",
+      "secteur"
+     ],
+     "expected_rows": [
+      [
+       "Cypher",
+       "Reseau"
+      ],
+      [
+       "Zero",
+       "Reseau"
+      ]
+     ],
+     "ordered": true
+    },
+    {
+     "kind": "sql_rows",
+     "id": "autre-jeu",
+     "description": "Autre jeu de données (caché)",
+     "hidden": true,
+     "setup": "CREATE TABLE agents (id INTEGER PRIMARY KEY, nom TEXT NOT NULL, niveau INTEGER NOT NULL, secteur TEXT NOT NULL);\nINSERT INTO agents (nom, niveau, secteur) VALUES ('Nova', 3, 'Reseau'), ('Lux', 9, 'Crypto'), ('Kilo', 6, 'Reseau'), ('Mu', 2, 'Reseau');",
+     "expected_columns": [
+      "nom",
+      "secteur"
+     ],
+     "expected_rows": [
+      [
+       "Kilo",
+       "Reseau"
+      ],
+      [
+       "Nova",
+       "Reseau"
+      ]
+     ],
+     "ordered": true
+    }
+   ],
+   "hints": [
+    {
+     "level": 1,
+     "text": "Deux conditions doivent être vraies en même temps : relie-les avec AND dans la clause WHERE."
+    },
+    {
+     "level": 2,
+     "text": "Le texte se compare entre apostrophes : secteur = 'Reseau'. Le niveau : niveau >= 3."
+    },
+    {
+     "level": 3,
+     "text": "SELECT nom, secteur FROM agents WHERE secteur = 'Reseau' AND niveau >= 3 ORDER BY nom;"
+    }
+   ],
+   "solution": {
+    "code": "SELECT nom, secteur\nFROM agents\nWHERE secteur = 'Reseau' AND niveau >= 3\nORDER BY nom;\n",
+    "explanation": "AND exige que les deux conditions soient vraies : bon secteur ET niveau suffisant. On sélectionne deux colonnes en les séparant par une virgule, dans l'ordre demandé. ORDER BY nom trie le résultat par ordre alphabétique croissant (par défaut)."
+   },
+   "reward": {
+    "xp": 60
+   }
+  },
+  {
+   "id": "sql.ch1.m3",
+   "language": "sql",
+   "order": 3,
+   "title": "Recensement",
+   "story": "Avant une opération, le commandement veut un seul chiffre : combien d'agents sont confirmés, c'est-à-dire de niveau 3 ou plus.",
+   "instructions": "La table agents(id, nom, niveau, secteur) existe. Écris UNE requête qui renvoie le NOMBRE d'agents dont le niveau est supérieur ou égal à 3. La colonne de résultat doit s'appeler total (utilise AS).",
+   "objectives": [
+    "Compter les agents de niveau >= 3",
+    "Nommer la colonne de résultat total"
+   ],
+   "concepts": [
+    "COUNT",
+    "alias AS",
+    "WHERE"
+   ],
+   "starter": {
+    "filename": "query.sql",
+    "code": "-- Table : agents(id, nom, niveau, secteur)\nSELECT *\nFROM agents;\n"
+   },
+   "tests": [
+    {
+     "kind": "sql_rows",
+     "id": "principal",
+     "description": "3 agents de niveau >= 3",
+     "setup": "CREATE TABLE agents (id INTEGER PRIMARY KEY, nom TEXT NOT NULL, niveau INTEGER NOT NULL, secteur TEXT NOT NULL);\nINSERT INTO agents (nom, niveau, secteur) VALUES ('Zero', 5, 'Reseau'), ('Ada', 3, 'Crypto'), ('Bit', 1, 'Support'), ('Cypher', 4, 'Reseau'), ('Echo', 2, 'Crypto');",
+     "expected_columns": [
+      "total"
+     ],
+     "expected_rows": [
+      [
+       3
+      ]
+     ]
+    },
+    {
+     "kind": "sql_rows",
+     "id": "aucun",
+     "description": "Aucun agent confirmé (caché)",
+     "hidden": true,
+     "setup": "CREATE TABLE agents (id INTEGER PRIMARY KEY, nom TEXT NOT NULL, niveau INTEGER NOT NULL, secteur TEXT NOT NULL);\nINSERT INTO agents (nom, niveau, secteur) VALUES ('Bit', 1, 'Support'), ('Echo', 2, 'Crypto');",
+     "expected_columns": [
+      "total"
+     ],
+     "expected_rows": [
+      [
+       0
+      ]
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "level": 1,
+     "text": "COUNT(*) compte le nombre de lignes renvoyées par la requête."
+    },
+    {
+     "level": 2,
+     "text": "Filtre d'abord avec WHERE niveau >= 3 : COUNT ne comptera que les lignes gardées."
+    },
+    {
+     "level": 3,
+     "text": "SELECT COUNT(*) AS total FROM agents WHERE niveau >= 3;"
+    }
+   ],
+   "solution": {
+    "code": "SELECT COUNT(*) AS total\nFROM agents\nWHERE niveau >= 3;\n",
+    "explanation": "COUNT(*) renvoie le nombre de lignes. Comme le WHERE est appliqué avant, COUNT ne compte que les agents de niveau >= 3. AS total donne un nom lisible à la colonne de résultat. Même quand il n'y a aucun agent confirmé, COUNT renvoie 0 (et non une absence de ligne)."
+   },
+   "reward": {
+    "xp": 70
+   }
+  },
+  {
+   "id": "sql.ch1.m4",
+   "language": "sql",
+   "order": 4,
+   "title": "Bilan par secteur",
+   "story": "Le commandement veut connaître la puissance totale (la somme des niveaux) de chaque secteur, secteur par secteur, classés par ordre alphabétique.",
+   "instructions": "La table agents(id, nom, niveau, secteur) existe. Écris UNE requête qui renvoie, pour chaque secteur, le secteur et la somme des niveaux de ses agents. Nomme la colonne de somme total (AS). Trie par secteur croissant.",
+   "objectives": [
+    "Regrouper les agents par secteur",
+    "Additionner les niveaux de chaque secteur",
+    "Trier par secteur"
+   ],
+   "concepts": [
+    "GROUP BY",
+    "SUM",
+    "alias AS",
+    "ORDER BY"
+   ],
+   "starter": {
+    "filename": "query.sql",
+    "code": "-- Table : agents(id, nom, niveau, secteur)\nSELECT *\nFROM agents;\n"
+   },
+   "tests": [
+    {
+     "kind": "sql_rows",
+     "id": "principal",
+     "description": "Somme des niveaux par secteur",
+     "setup": "CREATE TABLE agents (id INTEGER PRIMARY KEY, nom TEXT NOT NULL, niveau INTEGER NOT NULL, secteur TEXT NOT NULL);\nINSERT INTO agents (nom, niveau, secteur) VALUES ('Zero', 5, 'Reseau'), ('Ada', 3, 'Crypto'), ('Bit', 1, 'Support'), ('Cypher', 4, 'Reseau'), ('Echo', 2, 'Crypto');",
+     "expected_columns": [
+      "secteur",
+      "total"
+     ],
+     "expected_rows": [
+      [
+       "Crypto",
+       5
+      ],
+      [
+       "Reseau",
+       9
+      ],
+      [
+       "Support",
+       1
+      ]
+     ],
+     "ordered": true
+    },
+    {
+     "kind": "sql_rows",
+     "id": "deux-secteurs",
+     "description": "Deux secteurs (caché)",
+     "hidden": true,
+     "setup": "CREATE TABLE agents (id INTEGER PRIMARY KEY, nom TEXT NOT NULL, niveau INTEGER NOT NULL, secteur TEXT NOT NULL);\nINSERT INTO agents (nom, niveau, secteur) VALUES ('Nova', 3, 'Alpha'), ('Lux', 9, 'Beta'), ('Kilo', 6, 'Alpha');",
+     "expected_columns": [
+      "secteur",
+      "total"
+     ],
+     "expected_rows": [
+      [
+       "Alpha",
+       9
+      ],
+      [
+       "Beta",
+       9
+      ]
+     ],
+     "ordered": true
+    }
+   ],
+   "hints": [
+    {
+     "level": 1,
+     "text": "GROUP BY secteur rassemble les lignes d'un même secteur en un seul groupe."
+    },
+    {
+     "level": 2,
+     "text": "SUM(niveau) additionne les niveaux à l'intérieur de chaque groupe. Donne-lui un nom avec AS total."
+    },
+    {
+     "level": 3,
+     "text": "SELECT secteur, SUM(niveau) AS total FROM agents GROUP BY secteur ORDER BY secteur;"
+    }
+   ],
+   "solution": {
+    "code": "SELECT secteur, SUM(niveau) AS total\nFROM agents\nGROUP BY secteur\nORDER BY secteur;\n",
+    "explanation": "GROUP BY secteur crée un groupe par secteur distinct. Les fonctions d'agrégat comme SUM s'appliquent alors à chaque groupe : SUM(niveau) additionne les niveaux du secteur. On affiche la colonne de regroupement (secteur) et l'agrégat (total). ORDER BY secteur trie le tableau final par secteur."
+   },
+   "reward": {
+    "xp": 80
+   }
+  },
+  {
+   "id": "sql.ch1.m5",
+   "language": "sql",
+   "order": 5,
+   "title": "Ordres de mission",
+   "story": "Deux tables : les agents et les missions qui leur sont assignées. Le commandement veut la liste « qui fait quoi » : le nom de l'agent et le titre de sa mission.",
+   "instructions": "Deux tables existent :\n- agents(id, nom)\n- missions(id, titre, agent_id) où agent_id désigne l'id d'un agent\nÉcris UNE requête qui renvoie, pour chaque mission, le nom de l'agent et le titre de la mission (colonnes nom puis titre), triés par titre croissant. Relie les deux tables avec JOIN ... ON.",
+   "objectives": [
+    "Relier missions et agents par la clé agent_id",
+    "Afficher le nom de l'agent et le titre de la mission",
+    "Trier par titre"
+   ],
+   "concepts": [
+    "JOIN",
+    "ON",
+    "alias de table",
+    "ORDER BY"
+   ],
+   "starter": {
+    "filename": "query.sql",
+    "code": "-- Tables : agents(id, nom) et missions(id, titre, agent_id)\nSELECT *\nFROM missions;\n"
+   },
+   "tests": [
+    {
+     "kind": "sql_rows",
+     "id": "principal",
+     "description": "Nom de l'agent et titre, triés par titre",
+     "setup": "CREATE TABLE agents (id INTEGER PRIMARY KEY, nom TEXT NOT NULL);\nCREATE TABLE missions (id INTEGER PRIMARY KEY, titre TEXT NOT NULL, agent_id INTEGER NOT NULL);\nINSERT INTO agents (id, nom) VALUES (1, 'Ada'), (2, 'Zero'), (3, 'Bit');\nINSERT INTO missions (titre, agent_id) VALUES ('Scan', 1), ('Backup', 2), ('Patch', 1);",
+     "expected_columns": [
+      "nom",
+      "titre"
+     ],
+     "expected_rows": [
+      [
+       "Zero",
+       "Backup"
+      ],
+      [
+       "Ada",
+       "Patch"
+      ],
+      [
+       "Ada",
+       "Scan"
+      ]
+     ],
+     "ordered": true
+    },
+    {
+     "kind": "sql_rows",
+     "id": "autre-jeu",
+     "description": "Autre jeu de données (caché)",
+     "hidden": true,
+     "setup": "CREATE TABLE agents (id INTEGER PRIMARY KEY, nom TEXT NOT NULL);\nCREATE TABLE missions (id INTEGER PRIMARY KEY, titre TEXT NOT NULL, agent_id INTEGER NOT NULL);\nINSERT INTO agents (id, nom) VALUES (1, 'Nova'), (2, 'Lux');\nINSERT INTO missions (titre, agent_id) VALUES ('Alerte', 2), ('Debug', 1);",
+     "expected_columns": [
+      "nom",
+      "titre"
+     ],
+     "expected_rows": [
+      [
+       "Lux",
+       "Alerte"
+      ],
+      [
+       "Nova",
+       "Debug"
+      ]
+     ],
+     "ordered": true
+    }
+   ],
+   "hints": [
+    {
+     "level": 1,
+     "text": "JOIN combine deux tables. La condition de liaison s'écrit avec ON : ici missions.agent_id doit correspondre à agents.id."
+    },
+    {
+     "level": 2,
+     "text": "Un alias de table raccourcit l'écriture : FROM missions m JOIN agents a ON m.agent_id = a.id. On écrit ensuite a.nom et m.titre."
+    },
+    {
+     "level": 3,
+     "text": "SELECT a.nom, m.titre FROM missions m JOIN agents a ON m.agent_id = a.id ORDER BY m.titre;"
+    }
+   ],
+   "solution": {
+    "code": "SELECT a.nom, m.titre\nFROM missions m\nJOIN agents a ON m.agent_id = a.id\nORDER BY m.titre;\n",
+    "explanation": "JOIN rapproche les lignes des deux tables selon la condition ON : chaque mission est reliée à l'agent dont l'id correspond à son agent_id. Les alias m (missions) et a (agents) évitent les répétitions et lèvent toute ambiguïté entre colonnes. On affiche a.nom et m.titre, puis ORDER BY m.titre trie par titre."
+   },
+   "reward": {
+    "xp": 90
+   }
+  }
+ ]
+}

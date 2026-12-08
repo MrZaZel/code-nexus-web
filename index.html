@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Sécurité : tout interdit par défaut. Seuls les scripts/workers/connexions
+     de CETTE origine sont permis (nécessaires pour charger localement Pyodide et
+     sql.js et faire tourner le code dans des workers). connect-src 'self'
+     empêche tout échange avec un autre serveur : rien ne sort, rien ne rentre.
+     Aucune image, police ou ressource distante. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'" />
+<title>CODE NEXUS — Web (hors-ligne)</title>
+<link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" id="homeLogo" role="button" tabindex="0">CODE&nbsp;NEXUS<small>version web · exécution réelle hors-ligne</small></div>
+    <div class="offline-badge"><span class="dot"></span> 100&nbsp;% hors-ligne</div>
+  </header>
+
+  <main id="view" aria-live="polite"></main>
+
+  <footer class="foot">
+    <div class="sec">Guidés : <span class="mono" id="globalGuided">0</span> réussis</div>
+    <div class="sec">XP missions : <span class="mono" id="globalXp">0</span></div>
+    <div class="sec"><button class="btn" id="btnExport">Exporter</button></div>
+    <div class="sec"><button class="btn" id="btnImport">Importer</button></div>
+    <div class="sec"><button class="btn" id="btnReset">Réinitialiser</button></div>
+    <div class="sec" style="margin-left:auto">Réseau : <b style="color:var(--ok)">aucun échange externe</b></div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="ioDlg">
+  <div class="dlg-h" id="ioTitle">Progression</div>
+  <div class="dlg-b">
+    <p class="intro" id="ioHelp" style="margin-top:0"></p>
+    <textarea id="ioText" class="io" spellcheck="false"></textarea>
+    <input type="file" id="ioFile" accept="application/json,.json" style="margin-top:10px;color:var(--muted)" />
+    <div class="row-actions">
+      <button class="btn primary" id="ioOk">OK</button>
+      <button class="btn" id="ioCancel">Fermer</button>
+    </div>
+  </div>
+</dialog>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
